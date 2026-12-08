@@ -656,7 +656,7 @@ class XGModel:
             all_opp_stats.append(os)
 
         shooter_toi = pd.concat(all_shooter_toi) if all_shooter_toi else pd.Series(dtype=float, name="shooter_toi")
-        opp_stats   = pd.concat(all_opp_stats)   if all_opp_stats   else pd.DataFrame(columns=["opp_shift_min","opp_shift_avg","opp_shift_max"])
+        opp_stats   = pd.concat(all_opp_stats)   if all_opp_stats   else pd.DataFrame(columns=["opp_shift_min","opp_shift_avg","opp_shift_max"], dtype=float)
 
         # Join back to df
         df = df.join(shooter_toi, on="_shot_idx")
